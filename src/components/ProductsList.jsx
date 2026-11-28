@@ -261,7 +261,7 @@ const ProductsList = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {filteredProducts.map((product) => {
+              {filteredProducts.map((product, index) => {
                 const categoryName =
                   typeof product.category === "object"
                     ? product.category?.name
@@ -278,6 +278,10 @@ const ProductsList = () => {
                           <img
                             src={product.images?.[0]?.url}
                             alt=""
+                            width="48"
+                            height="48"
+                            loading={index < 4 ? "eager" : "lazy"}
+                            decoding="async"
                             className="h-full w-full object-cover"
                           />
                         </div>
